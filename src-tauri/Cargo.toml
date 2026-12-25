@@ -1,12 +1,12 @@
 [package]
-name = "clipify"
+name = "yellity"
 version = "0.1.0"
-description = "Clipify – gameplay clipping app"
-authors = ["Clipify"]
+description = "Yellity – gameplay recording and clipping app"
+authors = ["baltity"]
 edition = "2021"
 
 [lib]
-name = "clipify_lib"
+name = "yellity_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
