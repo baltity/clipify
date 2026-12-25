@@ -1,32 +1,36 @@
-# Clipify
+# Yellity
 
-Windows game clipping app (Tauri 2 + React + Rust).
+Windows gameplay recording and clipping app.
 
-## Features
+## Current foundation
 
-- **Game-only clipping** — detects the focused game window; blocks browsers & messaging apps
-- **F8** records the current game window for 15 / 30 / 60 / 120 seconds (needs **FFmpeg** on PATH)
-- Clips saved to `Documents/Clipify/clips`
-- **Discord login** (display name for now; full OAuth later) + Rich Presence status hook
-- **Minecraft one-time link** — owner sets console API key + command template with `{clipify_user}`; once per Clipify account + MC user + server
-- **Support** / **Website** buttons
-- Auto-updater via GitHub Releases
-- GitHub Actions Windows build (NSIS + MSI)
+- Desktop shell: Tauri 2 + React + TypeScript + Rust
+- Windows installer targets: NSIS and MSI
+- Replay capture and clip library foundations
+- Discord sign-in integration and Rich Presence hook
+- GitHub Releases updater integration
 
-## Requirements (runtime)
+## Planned product direction
 
-- Windows 10/11
-- [FFmpeg](https://ffmpeg.org/download.html) on PATH (for recording)
-- WebView2 (usually already installed)
+- Instant replay with configurable capture duration
+- Game-window capture, with Minecraft as a primary test case
+- Separate game and microphone audio tracks
+- Clip library with playback, trimming, and export controls
+- Multi-track editor with overlays, music, and optional face camera
+- Profile, published clips, and privacy controls
 
-## Build locally
+## Development
+
+Requirements: Node.js, Rust toolchain, Windows 10/11, and WebView2.
 
 ```bash
 npm install
-npm run tauri dev
-npm run tauri build
+npm run tauri:dev
+npm run tauri:build
 ```
 
-## CI
+FFmpeg is used by the current capture implementation and must be available on PATH.
 
-Push to `main` or tag `v*` — workflow builds Windows installers.
+## Repository
+
+https://github.com/baltity/clipify
