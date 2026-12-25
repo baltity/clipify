@@ -21,7 +21,7 @@ type FriendSuggestion = {
 };
 
 const SUPPORT_URL = "https://discord.gg/clipify";
-const WEBSITE_URL = "https://github.com/Heyhello358/clipify";
+const WEBSITE_URL = "https://github.com/baltity/clipify";
 
 export default function App() {
   const [page, setPage] = useState<Page>("home");
@@ -29,7 +29,7 @@ export default function App() {
   const [booting, setBooting] = useState(true);
   const [loggingIn, setLoggingIn] = useState(false);
   const [startup, setStartup] = useState(false);
-  const [notice, setNotice] = useState("Clipify is ready");
+  const [notice, setNotice] = useState("Yellity is ready");
   const [updateStatus, setUpdateStatus] = useState<string | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [clips, setClips] = useState<ClipInfo[]>([]);
@@ -155,13 +155,13 @@ export default function App() {
         <div className="gate-glow" />
         <div className="gate-card">
           <div className="gate-logo"><Clapperboard size={32} /></div>
-          <h1>Clipify</h1>
+          <h1>Yellity</h1>
           <p className="gate-sub">Sign in with Discord to clip your gameplay, link Minecraft, and find friends.</p>
           <button className="discord-btn" onClick={doLogin} disabled={loggingIn}>
             <LogIn size={18} />
             {loggingIn ? "Waiting for Discord…" : "Continue with Discord"}
           </button>
-          <p className="gate-hint">Opens your browser. Keep Clipify open until you finish.</p>
+          <p className="gate-hint">Opens your browser. Keep Yellity open until you finish.</p>
         </div>
       </div>
     );
@@ -175,7 +175,7 @@ export default function App() {
         <div className="brand">
           <div className="brandmark"><Clapperboard size={18} /></div>
           <div>
-            <div className="brand-name">Clipify</div>
+            <div className="brand-name">Yellity</div>
             <div className="brand-tag">game clips</div>
           </div>
         </div>
@@ -201,7 +201,7 @@ export default function App() {
       </aside>
       <main className="main">
         <header className="top">
-          <div className="crumb">Clipify <span>/</span> {page === "home" ? "Overview" : page === "clips" ? "My clips" : page === "friends" ? "Friends" : page === "minecraft" ? "Minecraft" : "Settings"}</div>
+          <div className="crumb">Yellity <span>/</span> {page === "home" ? "Overview" : page === "clips" ? "My clips" : page === "friends" ? "Friends" : page === "minecraft" ? "Minecraft" : "Settings"}</div>
           <div className="topright">
             {s.recording ? <span className="pill rec">Recording</span> : <span className="pill ok">Ready</span>}
             {s.discord_avatar ? <img src={s.discord_avatar} alt="" className="top-avatar" /> : <b>{(s.discord_user || "C")[0]}</b>}
@@ -262,7 +262,7 @@ export default function App() {
           <section className="content">
             <div className="eyebrow">YOUR LIBRARY</div>
             <h1>My clips</h1>
-            <p className="muted">Saved to Documents/Clipify/clips</p>
+            <p className="muted">Saved to Documents/Yellity/clips</p>
             {clips.length === 0 ? (
               <div className="empty"><Clapperboard size={28} /><h3>No clips yet</h3><p>Focus a game and press F8 to record.</p></div>
             ) : (
@@ -335,7 +335,7 @@ export default function App() {
               <div className="setting">
                 <div>
                   <strong>Discord</strong>
-                  <p>Signed in as {s.discord_user}. Login is required to use Clipify.</p>
+                  <p>Signed in as {s.discord_user}. Login is required to use Yellity.</p>
                 </div>
                 <button className="ghost" onClick={doLogout}><LogOut size={14} /> Log out</button>
               </div>
@@ -371,7 +371,7 @@ export default function App() {
                 </div>
               )}
               <div className="setting">
-                <div><strong>Launch on startup</strong><p>Open Clipify when Windows starts.</p></div>
+                <div><strong>Launch on startup</strong><p>Open Yellity when Windows starts.</p></div>
                 <button className={startup ? "toggle on" : "toggle"} onClick={() => {
                   setStartup(!startup);
                   invoke("set_startup", { enabled: !startup }).catch(() => setNotice("Startup wiring needs installer"));
